@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>lisvf_demo</name>
+  <version>0.0.0</version>
+  <description>Replication-only headless simulator/demo for lis-vision-flight (not part of upstream).</description>
+  <maintainer email="none@example.com">replication</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>lis-vision-flight</exec_depend>
+  <exec_depend>whycon</exec_depend>
+</package>

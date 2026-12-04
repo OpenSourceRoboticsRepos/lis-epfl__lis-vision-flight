@@ -1,0 +1,25 @@
+<launch>
+    <!-- headless closed-loop demo: the upstream launch file (whycon + vision_gnss_controller) + hardware stand-in -->
+    <arg name="mode" default="vision"/>
+    <arg name="out" default="/tmp/result.json"/>
+    <arg name="gps_bias" default="2.0 -1.5 1.0"/>
+    <arg name="start_dist" default="120"/>
+    <arg name="start_lateral" default="15"/>
+    <arg name="start_height" default="12"/>
+    <arg name="airspeed" default="13"/>
+    <arg name="seed" default="0"/>
+
+    <include file="$(find lis-vision-flight)/launch/vision_gnss_controller.launch"/>
+
+    <node name="fixedwing_sim" pkg="lisvf_demo" type="fixedwing_sim.py" output="screen" required="true">
+        <param name="config_dir" value="$(find lis-vision-flight)/config"/>
+        <param name="mode" value="$(arg mode)"/>
+        <param name="out" value="$(arg out)"/>
+        <param name="gps_bias" value="$(arg gps_bias)" type="str"/>
+        <param name="start_dist" value="$(arg start_dist)"/>
+        <param name="start_lateral" value="$(arg start_lateral)"/>
+        <param name="start_height" value="$(arg start_height)"/>
+        <param name="airspeed" value="$(arg airspeed)"/>
+        <param name="seed" value="$(arg seed)"/>
+    </node>
+</launch>
