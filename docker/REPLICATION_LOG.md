@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/lisvf_demo/ (package.xml, CMakeLists.txt, scripts/fixedwing_sim.py, launch/demo.launch)
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: synthetic (simulated mavros topics + ray-cast WhyCon tag images)
 demo: closed-loop simulated approach to the configured target with the unmodified whycon node + vision_gnss_controller.py; GNSS-only vs vision+GNSS miss distance under a GNSS bias
 run_command: docker build --progress=plain -t osrr/lis-epfl__lis-vision-flight:demo . && docker run --rm --name osrr_lisvf osrr/lis-epfl__lis-vision-flight:demo
 result: partial
-result_detail: software pipeline replicated in simulation only (no drone/flight data): GNSS-only miss 1.73 m (bias 2/-1.5/1 m) vs vision miss 0.008 m; 83 whycon detections 52-3 m range, mean pos err 0.26 m; RESULT: PASS
+result_detail: "software pipeline replicated in simulation only (no drone/flight data): GNSS-only miss 1.73 m (bias 2/-1.5/1 m) vs vision miss 0.008 m; 83 whycon detections 52-3 m range, mean pos err 0.26 m; RESULT: PASS"
 fixes: whycon submodule cloned at pinned commit 5026a60; utm pinned to 0.7.0 (last py2); hardware replaced by a custom point-mass fixed-wing + camera ray-casting simulator (no sim provided upstream)
 image_size: 1.84 GB
 build_minutes: 2
 work_minutes: 40
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
