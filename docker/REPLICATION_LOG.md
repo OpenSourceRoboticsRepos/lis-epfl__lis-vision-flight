@@ -103,7 +103,8 @@ on the last command / GNSS.)
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/lis-epfl__lis-vision-flight
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/lis-epfl__lis-vision-flight.git
+cd lis-epfl__lis-vision-flight
 docker build --progress=plain -t osrr/lis-epfl__lis-vision-flight:demo .
 docker run --rm --name osrr_lisvf osrr/lis-epfl__lis-vision-flight:demo
 # variants
